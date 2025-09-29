@@ -1,0 +1,19 @@
+ID: TEST_PROJ2
+_schema-version: '2.1'
+version: 0.0.1
+
+modules:
+ - name: HDB
+   type: hdb
+   path: HDB
+   requires:
+    - name: hdi_HDB
+
+resources:
+ - name: hdi_HDB
+   parameters:
+      config:
+         schema: TEST_PROJ2_SC
+   properties:
+      hdi-container-name: ${service-name}
+   type: com.sap.xs.hdi-container
